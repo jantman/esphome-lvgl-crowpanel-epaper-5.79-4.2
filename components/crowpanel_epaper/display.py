@@ -32,7 +32,7 @@ CONFIG_SCHEMA = cv.All(
     display.FULL_DISPLAY_SCHEMA.extend({
         cv.GenerateID(): cv.declare_id(Base),
         cv.Required(CONF_MODEL): cv.one_of(*MODELS, lower=True),
-        cv.Optional(CONF_FULL_UPDATE_EVERY, default=10): cv.positive_int,
+        cv.Optional(CONF_FULL_UPDATE_EVERY, default=10): cv.int_range(min=1),
         cv.Optional(CONF_INVERT_COLORS, default=False): cv.boolean,
         **PIN_SCHEMA,
     }),
